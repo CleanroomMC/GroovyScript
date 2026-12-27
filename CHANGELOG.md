@@ -1,5 +1,33 @@
 # Changelog
 
+## v1.6.0 - 2026-12-27
+
+### Feature
+
+- Allow `createBlock` to register without items *[commit by [@Rongmario](https://github.com/Rongmario) in [cca09f4](https://github.com/CleanroomMC/GroovyScript/commit/cca09f4c9d0d4129deb0dd0d3f87f517e7fd4659)]*
+    *[Fixes issue #393 by [@NostalgicLorikeet](https://github.com/NostalgicLorikeet)]*
+
+### Bug Fix
+
+- Keep removed registry entries out of the frozen registries *[commit by [@Rongmario](https://github.com/Rongmario) in [9318e10](https://github.com/CleanroomMC/GroovyScript/commit/9318e10bbe4eee928b18a8d2bf49dea294d0403c)]*
+- Reserve ids of restored registry entries on reload *[commit by [@Rongmario](https://github.com/Rongmario) in [3b2a5fb](https://github.com/CleanroomMC/GroovyScript/commit/3b2a5fbcdf1ba0a671529da2d67542289386b6d7)]*
+    *[Fixes issue #396 by [@NeoRussia](https://github.com/NeoRussia)]*
+
+### Build and Dependencies
+
+- Publish the uberjar as the default artifact *[commit by [@Rongmario](https://github.com/Rongmario) in [b51f5ff](https://github.com/CleanroomMC/GroovyScript/commit/b51f5ff36815b46983359d84eb0fa44583c80a13)]*
+
+### Other
+
+- Update groovy lang version *[PR by [@Dan4oby](https://github.com/Dan4oby) in [#394](https://github.com/CleanroomMC/GroovyScript/pull/394)]*
+- Fix Crash due to Invalidated Tables not Updating *[PR by [@IntegerLimit](https://github.com/IntegerLimit) in [#395](https://github.com/CleanroomMC/GroovyScript/pull/395)]*
+
+### First-time Contributors
+
+- **[@CaliforniaDemise](https://github.com/CaliforniaDemise) made their first contribution!**
+
+**Full Changelog**: https://github.com/CleanroomMC/GroovyScript/compare/v1.5.0...v1.6.0
+
 ## v1.5.0 - 2026-10-29
 
 > [!WARNING]
