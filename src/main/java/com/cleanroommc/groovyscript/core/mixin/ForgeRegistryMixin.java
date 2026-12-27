@@ -148,9 +148,7 @@ public abstract class ForgeRegistryMixin<V extends IForgeRegistryEntry<V>> imple
         }
         if (this.groovyScript$backups != null) {
             for (VirtualizedForgeRegistryEntry<V> entry : this.groovyScript$backups) {
-                this.names.put(entry.getValue().getRegistryName(), entry.getValue());
-                this.ids.put(entry.getId(), entry.getValue());
-                this.owners.put(entry.getOverride(), entry.getValue());
+                groovyScript$forceAdd(entry.getValue(), entry.getId(), entry.getOverride());
                 this.groovyScript$dummies.remove(entry.getValue().getRegistryName());
                 this.groovyScript$vanilla.groovyScript$forceAdd(entry.getValue(), entry.getId(), entry.getOverride());
                 this.groovyScript$frozen.groovyScript$forceAdd(entry.getValue(), entry.getId(), entry.getOverride());
