@@ -185,6 +185,12 @@ public abstract class ForgeRegistryMixin<V extends IForgeRegistryEntry<V>> imple
                 this.owners.put(owner, dummy);
             }
             this.groovyScript$dummies.add(rl);
+        } else {
+            V removed = this.names.remove(rl);
+            if (removed != null) {
+                this.ids.inverse().remove(removed);
+                this.owners.inverse().remove(removed);
+            }
         }
     }
 
