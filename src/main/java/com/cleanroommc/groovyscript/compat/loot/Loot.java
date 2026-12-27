@@ -28,7 +28,6 @@ public class Loot extends NamedRegistry implements IScriptReloadable {
     @GroovyBlacklist
     @ApiStatus.Internal
     public void onReload() {
-        tables.clear();
         MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
         if (server != null) {
             for (WorldServer world : server.worlds) {

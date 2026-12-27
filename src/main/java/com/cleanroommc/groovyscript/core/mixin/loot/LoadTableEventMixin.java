@@ -28,6 +28,8 @@ public abstract class LoadTableEventMixin {
 
     @Inject(method = "reloadLootTables", at = @At("RETURN"))
     private void injection(CallbackInfo ci) {
+        // Clear existing table, as extra tables can be loaded which are not replaced by putAll
+        VanillaModule.INSTANCE.loot.tables.clear();
         VanillaModule.INSTANCE.loot.tables.putAll(this.registeredLootTables.asMap());
         MinecraftForge.EVENT_BUS.post(new LootTablesLoadedEvent((LootTableManager) (Object) this));
     }
