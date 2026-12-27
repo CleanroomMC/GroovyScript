@@ -56,9 +56,9 @@ public class Content extends NamedRegistry {
     }
 
     @MethodDescription(type = MethodDescription.Type.ADDITION)
-    public void registerBlock(String name, Block block, ItemBlock item) {
+    public void registerBlock(String name, Block block, @Nullable ItemBlock item) {
         block.setRegistryName(GroovyScript.getRunConfig().getPackId(), name);
-        item.setRegistryName(GroovyScript.getRunConfig().getPackId(), name);
+        if (item != null) item.setRegistryName(GroovyScript.getRunConfig().getPackId(), name);
         GroovyBlock.register(block, item);
     }
 

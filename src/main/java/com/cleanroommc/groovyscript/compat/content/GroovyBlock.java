@@ -28,6 +28,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.registries.IForgeRegistry;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.util.Map;
@@ -74,28 +75,28 @@ public class GroovyBlock extends Block {
     private static final Map<String, Pair<Block, ItemBlock>> BLOCKS = new Object2ObjectLinkedOpenHashMap<>();
 
     @GroovyBlacklist
-    public static void register(Block block, ItemBlock itemBlock) {
+    public static void register(Block block, @Nullable ItemBlock itemBlock) {
         if (initialised) {
             GroovyLog.get().errorMC("Items must registered in preInit. Tried to register {} too late!", block.getRegistryName());
             return;
         }
-        if (itemBlock.getBlock() != block) {
+        if (itemBlock != null && itemBlock.getBlock() != block) {
             GroovyLog.get().exception(new IllegalArgumentException("The item block must the item form of the block!"));
             return;
         }
-        ResourceLocation itemLoc = itemBlock.getRegistryName();
         ResourceLocation blockLoc = block.getRegistryName();
-        if (itemLoc == null || !itemLoc.equals(blockLoc) || BLOCKS.containsKey(itemLoc.getPath())) {
+        if (blockLoc == null || itemBlock != null && !blockLoc.equals(itemBlock.getRegistryName()) || BLOCKS.containsKey(blockLoc.getPath())) {
             GroovyLog.get().exception(new IllegalArgumentException("The registry name of the block and the item must be non-null and equal!"));
             return;
         }
-        BLOCKS.put(itemLoc.getPath(), Pair.of(block, itemBlock));
+        BLOCKS.put(blockLoc.getPath(), Pair.of(block, itemBlock));
     }
 
     @GroovyBlacklist
     @ApiStatus.Internal
     public static void initItems(IForgeRegistry<Item> registry) {
         for (Pair<Block, ItemBlock> pair : BLOCKS.values()) {
+            if (pair.getRight() == null) continue;
             registry.register(pair.getRight());
             checkItemModel(pair.getRight().getRegistryName());
         }
@@ -121,6 +122,7 @@ public class GroovyBlock extends Block {
     public static void registerModels() {
         for (Pair<Block, ItemBlock> pair : BLOCKS.values()) {
             Item item = pair.getRight();
+            if (item == null) continue;
             ResourceLocation rl = item.getRegistryName();
             ModelBakery.registerItemVariants(item, rl);
             ModelResourceLocation mrl = new ModelResourceLocation(rl, "inventory");
