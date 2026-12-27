@@ -168,6 +168,17 @@ tasks.named('shadowJar') {
     addMultiReleaseAttribute = false
 }
 
+// Dependents get uberjars by default
+for (elements in ['apiElements', 'runtimeElements']) {
+    configurations.named(elements) {
+        outgoing.artifacts.clear()
+        outgoing.artifact(tasks.named('shadowJar'))
+    }
+}
+components.java.withVariantsFromConfiguration(configurations.shadowRuntimeElements) {
+    skip()
+}
+
 idea {
     module {
         inheritOutputDirs = true
